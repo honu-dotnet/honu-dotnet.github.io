@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honu · A family of .NET libraries</title>
+<meta name="description" content="Honu is a family of independent .NET libraries with a focus on .NET MAUI.">
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --ink: #1d2b2a;
+    --muted: #5b6b69;
+    --line: #dcd8cc;
+    --sea: #1f6f6a;
+    --sea-soft: #d6ebe8;
+    --sand: #c99a4b;
+    --sand-soft: #f3e6cd;
+    --radius: 14px;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1716;
+      --surface: #16211f;
+      --ink: #e6ece9;
+      --muted: #9aaba7;
+      --line: #273532;
+      --sea: #5cc2b8;
+      --sea-soft: #1b3431;
+      --sand: #e0b66b;
+      --sand-soft: #33291a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 var(--sans);
+  }
+  a { color: var(--sea); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { padding: 28px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 34px; height: 34px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 56px 0 72px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(36px, 5.5vw, 58px); line-height: 1.08; margin: 0 0 20px; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: normal; color: var(--sea); }
+  .hero p { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34ch; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .btn.primary { background: var(--sea); border-color: var(--sea); color: var(--bg); }
+  .shell { width: 100%; max-width: 380px; justify-self: center; }
+  .shell .s { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .shell .s.live { fill: var(--sea-soft); stroke: var(--sea); }
+  .shell .s.next { fill: var(--sand-soft); stroke: var(--sand); stroke-dasharray: 6 5; }
+  .shell text { font: 600 13px var(--sans); fill: var(--ink); text-anchor: middle; }
+  .shell text.sub { font-weight: 400; font-size: 11px; fill: var(--muted); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+  /* Library cards */
+  .libs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+  .card .step { font: 600 12px var(--mono); color: var(--muted); }
+  .card h3 { margin: 6px 0 10px; font-size: 20px; font-family: var(--mono); letter-spacing: -0.01em; word-break: break-word; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: 15.5px; }
+  .card ul { margin: 0 0 20px; padding-left: 18px; font-size: 15px; }
+  .card li { margin: 4px 0; }
+  .card .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .badge { font: 600 12px var(--sans); padding: 4px 10px; border-radius: 999px; }
+  .badge.live { background: var(--sea-soft); color: var(--sea); }
+  .badge.next { background: var(--sand-soft); color: var(--sand); }
+  .card a.repo { font-size: 14px; font-weight: 600; text-decoration: none; }
+  .card.upcoming { border-style: dashed; }
+
+  /* Code */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; overflow-x: auto; font: 14px/1.55 var(--mono); }
+  .k { color: var(--sea); }
+  .c { color: var(--muted); }
+  .v { color: var(--sand); }
+  .flow { list-style: none; padding: 0; margin: 0; }
+  .flow li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .flow li:last-child { border-bottom: 0; }
+  .flow strong { display: block; }
+  .flow span { color: var(--muted); font-size: 15.5px; }
+
+  /* Principles */
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .principle h3 { font-size: 17px; margin: 0 0 6px; }
+  .principle p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  code { font-family: var(--mono); font-size: 0.92em; }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .libs { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    .principles { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--sea)"/>
+        <polygon points="20,12 27,16 27,24 20,28 13,24 13,16" fill="var(--sea)"/>
+      </svg>
+      Honu
+    </a>
+    <nav>
+      <a href="#libraries">Libraries</a>
+      <a href="#blueprint">EntityBlueprint</a>
+      <a href="#principles">Principles</a>
+      <a href="https://github.com/honu-dotnet">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>A family of .NET libraries, <em>built to last.</em></h1>
+      <p>Independent libraries with a focus on .NET MAUI. Each one grows on its own, ships its own versions and can be used alone.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/honu-dotnet/Honu.EntityBlueprint">Honu.EntityBlueprint</a>
+        <a class="btn" href="https://github.com/honu-dotnet">All repositories</a>
+      </div>
+    </div>
+
+    <svg class="shell" viewBox="0 0 360 330" role="img" aria-label="Three libraries shown as plates of a turtle shell">
+      <!-- top plate: EntityBlueprint (live) -->
+      <polygon class="s live" points="180,20 250,60 250,140 180,180 110,140 110,60"/>
+      <text x="180" y="96">EntityBlueprint</text>
+      <text class="sub" x="180" y="116">available</text>
+      <!-- lower left: Maui -->
+      <polygon class="s next" points="105,150 175,190 175,270 105,310 35,270 35,190"/>
+      <text x="105" y="226">Maui</text>
+      <text class="sub" x="105" y="246">next</text>
+      <!-- lower right: LocaleNames -->
+      <polygon class="s next" points="255,150 325,190 325,270 255,310 185,270 185,190"/>
+      <text x="255" y="226">LocaleNames</text>
+      <text class="sub" x="255" y="246">then</text>
+    </svg>
+  </div>
+
+  <section id="libraries">
+    <div class="wrap">
+      <h2>Libraries</h2>
+      <p class="lead">Like the scutes of a turtle shell: separate plates, one shell. Together they cover the path from a business model to a working app.</p>
+
+      <div class="libs">
+        <article class="card">
+          <div class="step">01</div>
+          <h3>Honu.EntityBlueprint</h3>
+          <p>A neutral business model in YAML as the single source of truth for your persistence layer.</p>
+          <ul>
+            <li>Entities, properties, enums and relations in EAR notation</li>
+            <li>Generates XPO, EF Core and LiteDB</li>
+            <li>Generated code in <code>.Design.cs</code>, yours in partial classes</li>
+            <li>Command line tool <code>honu-ear</code></li>
+          </ul>
+          <div class="foot">
+            <span class="badge live">In development</span>
+            <a class="repo" href="https://github.com/honu-dotnet/Honu.EntityBlueprint">Repository →</a>
+          </div>
+        </article>
+
+        <article class="card upcoming">
+          <div class="step">02</div>
+          <h3>Honu.Maui</h3>
+          <p>Enterprise workflow for .NET MAUI apps.</p>
+          <ul>
+            <li>List, Detail and Edit flows per entity (EntityFlow)</li>
+            <li>Wizard, navigation and dynamic toolbar</li>
+            <li>Controls, infinite scrolling, platform tools</li>
+            <li>Data adapters for XPO, EF Core, LiteDB and OData</li>
+          </ul>
+          <div class="foot">
+            <span class="badge next">Coming soon</span>
+          </div>
+        </article>
+
+        <article class="card upcoming">
+          <div class="step">03</div>
+          <h3>Honu.LocaleNames</h3>
+          <p>Localized names of countries, languages and currencies.</p>
+          <ul>
+            <li>Based on CLDR data</li>
+            <li>Independent of platform culture behaviour (ICU/NLS)</li>
+            <li>Pick only the cultures you need</li>
+            <li>Successor of LocaleNames</li>
+          </ul>
+          <div class="foot">
+            <span class="badge next">Coming soon</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="blueprint">
+    <div class="wrap split">
+      <div>
+        <h2>Describe once, generate the rough work</h2>
+        <p class="lead">EntityBlueprint takes care of the repetitive part. You keep ownership of the rest.</p>
+        <ul class="flow">
+          <li><strong>1. Describe</strong><span>Write entities and relations in one YAML file, independent of any persistence framework.</span></li>
+          <li><strong>2. Generate</strong><span>Run <code>honu-ear</code> to produce code for XPO, EF Core or LiteDB.</span></li>
+          <li><strong>3. Extend</strong><span>Add behaviour in partial classes. Regenerate any time without losing your changes.</span></li>
+        </ul>
+      </div>
+<pre><span class="c"># shop.model.yaml</span>
+<span class="k">model</span>: Shop
+<span class="k">namespace</span>: Shop.Domain
+
+<span class="k">entities</span>:
+  <span class="k">Customer</span>:
+    <span class="k">properties</span>:
+      Name:  <span class="v">string(100) index</span>
+      Email: <span class="v">string(200)? unique</span>
+
+  <span class="k">Order</span>:
+    <span class="k">properties</span>:
+      Number: <span class="v">string(20) unique</span>
+      Status: <span class="v">OrderStatus</span>
+
+<span class="k">relations</span>:
+  - <span class="v">Customer.Orders  1--*  Order.Customer</span></pre>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="wrap">
+      <h2>Principles</h2>
+      <p class="lead">What holds the plates together.</p>
+      <div class="principles">
+        <div class="principle">
+          <h3>Reduce first</h3>
+          <p>Less code, fewer dependencies, a smaller surface to maintain and secure.</p>
+        </div>
+        <div class="principle">
+          <h3>Generate, then own</h3>
+          <p>Tools do the repetitive 70 %. You write the 30 % that matters.</p>
+        </div>
+        <div class="principle">
+          <h3>One direction</h3>
+          <p><code>Honu.Maui.*</code> may depend on <code>Honu.*</code>, never the other way around.</p>
+        </div>
+        <div class="principle">
+          <h3>Built to last</h3>
+          <p>Sustainability over feature count. Every library versioned on its own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Honu · open source .NET libraries</span>
+    <span>Packages on NuGet under the <code>Honu.</code> prefix · <a href="https://github.com/honu-dotnet">github.com/honu-dotnet</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
