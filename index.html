@@ -146,6 +146,7 @@
       <p>Independent libraries with a focus on .NET MAUI. Each one grows on its own, ships its own versions and can be used alone.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/honu-dotnet/Honu.EntityBlueprint">Honu.EntityBlueprint</a>
+        <a class="btn" href="https://www.nuget.org/packages/Honu.EntityBlueprint.Tool/">Get it on NuGet</a>
         <a class="btn" href="https://github.com/honu-dotnet">All repositories</a>
       </div>
     </div>
@@ -154,7 +155,7 @@
       <!-- top plate: EntityBlueprint (live) -->
       <polygon class="s live" points="180,20 250,60 250,140 180,180 110,140 110,60"/>
       <text x="180" y="96">EntityBlueprint</text>
-      <text class="sub" x="180" y="116">available</text>
+      <text class="sub" x="180" y="116">preview on NuGet</text>
       <!-- lower left: Maui -->
       <polygon class="s next" points="105,150 175,190 175,270 105,310 35,270 35,190"/>
       <text x="105" y="226">Maui</text>
@@ -175,15 +176,16 @@
         <article class="card">
           <div class="step">01</div>
           <h3>Honu.EntityBlueprint</h3>
-          <p>A neutral business model in YAML as the single source of truth for your persistence layer.</p>
+          <p>Describe your domain model once in a blueprint, a compact YAML file, and generate the persistence layer from it.</p>
           <ul>
-            <li>Entities, properties, enums and relations in EAR notation</li>
-            <li>Generates XPO, EF Core and LiteDB</li>
-            <li>Generated code in <code>.Design.cs</code>, yours in partial classes</li>
-            <li>Command line tool <code>honu-ear</code></li>
+            <li>Entities, enums, relations and mixins</li>
+            <li>Generates XPO, EF Core, LiteDB and Mermaid ER diagrams</li>
+            <li>Generated code in <code>*.g.cs</code>, yours in partial classes</li>
+            <li>Rules in plain Scriban templates</li>
+            <li>Command line tool <code>honu-blueprint</code></li>
           </ul>
           <div class="foot">
-            <span class="badge live">In development</span>
+            <span class="badge live">Preview on NuGet</span>
             <a class="repo" href="https://github.com/honu-dotnet/Honu.EntityBlueprint">Repository →</a>
           </div>
         </article>
@@ -227,22 +229,34 @@
         <h2>Describe once, generate the rough work</h2>
         <p class="lead">EntityBlueprint takes care of the repetitive part. You keep ownership of the rest.</p>
         <ul class="flow">
-          <li><strong>1. Describe</strong><span>Write entities and relations in one YAML file, independent of any persistence framework.</span></li>
-          <li><strong>2. Generate</strong><span>Run <code>honu-ear</code> to produce code for XPO, EF Core or LiteDB.</span></li>
+          <li><strong>1. Describe</strong><span>Write entities, relations and shared mixins in one blueprint, independent of any persistence framework.</span></li>
+          <li><strong>2. Generate</strong><span>Run <code>honu-blueprint</code> to produce code for XPO, EF Core or LiteDB, or a Mermaid ER diagram.</span></li>
           <li><strong>3. Extend</strong><span>Add behaviour in partial classes. Regenerate any time without losing your changes.</span></li>
         </ul>
+<pre style="margin-top:24px"><span class="c"># install from nuget.org</span>
+dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease
+honu-blueprint shop.blueprint.yaml -t ef -o Data/Generated</pre>
       </div>
-<pre><span class="c"># shop.model.yaml</span>
+<pre><span class="c"># shop.blueprint.yaml</span>
 <span class="k">model</span>: Shop
 <span class="k">namespace</span>: Shop.Domain
 
+<span class="k">enums</span>:
+  OrderStatus: <span class="v">[New, Paid, Shipped]</span>
+
+<span class="k">mixins</span>:
+  <span class="k">Auditable</span>:
+    CreatedAt: <span class="v">datetime</span>
+
 <span class="k">entities</span>:
   <span class="k">Customer</span>:
+    <span class="k">includes</span>: <span class="v">[Auditable]</span>
     <span class="k">properties</span>:
       Name:  <span class="v">string(100) index</span>
       Email: <span class="v">string(200)? unique</span>
 
   <span class="k">Order</span>:
+    <span class="k">includes</span>: <span class="v">[Auditable]</span>
     <span class="k">properties</span>:
       Number: <span class="v">string(20) unique</span>
       Status: <span class="v">OrderStatus</span>
