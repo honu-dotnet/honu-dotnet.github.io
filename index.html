@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honu · A family of .NET libraries</title>
-<meta name="description" content="Honu is a family of independent .NET libraries with a focus on .NET MAUI.">
+<meta name="description" content="Honu is a family of independent .NET libraries with a focus on .NET MAUI: model generation, generic OData services for XPO and EF Core, and MAUI app workflow.">
 <style>
   :root {
     --bg: #f6f4ee;
@@ -73,7 +73,7 @@
   .lead { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
 
   /* Library cards */
-  .libs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .libs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
   .card .step { font: 600 12px var(--mono); color: var(--muted); }
   .card h3 { margin: 6px 0 10px; font-size: 20px; font-family: var(--mono); letter-spacing: -0.01em; word-break: break-word; }
@@ -88,11 +88,13 @@
   .card.upcoming { border-style: dashed; }
 
   /* Code */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; overflow-x: auto; font: 14px/1.55 var(--mono); }
   .k { color: var(--sea); }
   .c { color: var(--muted); }
   .v { color: var(--sand); }
+  pre.cmd { white-space: normal; overflow-x: visible; }
+  pre.cmd span { display: block; padding-left: 2ch; text-indent: -2ch; white-space: pre-wrap; overflow-wrap: anywhere; }
   .flow { list-style: none; padding: 0; margin: 0; }
   .flow li { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .flow li:last-child { border-bottom: 0; }
@@ -109,7 +111,7 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 860px) {
-    .hero, .split { grid-template-columns: 1fr; }
+    .hero, .split { grid-template-columns: minmax(0, 1fr); }
     .libs { grid-template-columns: 1fr; }
     .principles { grid-template-columns: 1fr 1fr; }
     nav { display: none; }
@@ -133,6 +135,7 @@
     <nav>
       <a href="#libraries">Libraries</a>
       <a href="#blueprint">EntityBlueprint</a>
+      <a href="#odata">OData</a>
       <a href="#principles">Principles</a>
       <a href="https://github.com/honu-dotnet">GitHub</a>
     </nav>
@@ -151,26 +154,30 @@
       </div>
     </div>
 
-    <svg class="shell" viewBox="0 0 360 330" role="img" aria-label="Three libraries shown as plates of a turtle shell">
+    <svg class="shell" viewBox="0 0 360 460" role="img" aria-label="Four libraries shown as plates of a turtle shell">
       <!-- top plate: EntityBlueprint (live) -->
       <polygon class="s live" points="180,20 250,60 250,140 180,180 110,140 110,60"/>
       <text x="180" y="96">EntityBlueprint</text>
       <text class="sub" x="180" y="116">preview on NuGet</text>
-      <!-- lower left: Maui -->
+      <!-- middle left: OData -->
       <polygon class="s next" points="105,150 175,190 175,270 105,310 35,270 35,190"/>
-      <text x="105" y="226">Maui</text>
-      <text class="sub" x="105" y="246">next</text>
-      <!-- lower right: LocaleNames -->
+      <text x="105" y="226">OData</text>
+      <text class="sub" x="105" y="246">source on GitHub</text>
+      <!-- middle right: Maui -->
       <polygon class="s next" points="255,150 325,190 325,270 255,310 185,270 185,190"/>
-      <text x="255" y="226">LocaleNames</text>
-      <text class="sub" x="255" y="246">then</text>
+      <text x="255" y="226">Maui</text>
+      <text class="sub" x="255" y="246">next</text>
+      <!-- bottom: LocaleNames -->
+      <polygon class="s next" points="180,280 250,320 250,400 180,440 110,400 110,320"/>
+      <text x="180" y="356">LocaleNames</text>
+      <text class="sub" x="180" y="376">then</text>
     </svg>
   </div>
 
   <section id="libraries">
     <div class="wrap">
       <h2>Libraries</h2>
-      <p class="lead">Like the scutes of a turtle shell: separate plates, one shell. Together they cover the path from a business model to a working app.</p>
+      <p class="lead">Like the scutes of a turtle shell: separate plates, one shell. Together they cover the path from a business model through a service to a working app.</p>
 
       <div class="libs">
         <article class="card">
@@ -192,6 +199,23 @@
 
         <article class="card upcoming">
           <div class="step">02</div>
+          <h3>Honu.OData</h3>
+          <p>OData v4 services for XPO and EF Core models, without writing a controller per entity.</p>
+          <ul>
+            <li>Generic controllers, added for every published entity type</li>
+            <li>Providers for DevExpress XPO and Entity Framework Core</li>
+            <li>Several services, models and route prefixes in one app</li>
+            <li>Query, create, update, delete, navigations and <code>$ref</code> links</li>
+            <li>Contract checks between client types and the service model</li>
+          </ul>
+          <div class="foot">
+            <span class="badge next">NuGet soon</span>
+            <a class="repo" href="https://github.com/honu-dotnet/Honu.OData">Repository →</a>
+          </div>
+        </article>
+
+        <article class="card upcoming">
+          <div class="step">03</div>
           <h3>Honu.Maui</h3>
           <p>Enterprise workflow for .NET MAUI apps.</p>
           <ul>
@@ -206,7 +230,7 @@
         </article>
 
         <article class="card upcoming">
-          <div class="step">03</div>
+          <div class="step">04</div>
           <h3>Honu.LocaleNames</h3>
           <p>Localized names of countries, languages and currencies.</p>
           <ul>
@@ -233,9 +257,9 @@
           <li><strong>2. Generate</strong><span>Run <code>honu-blueprint</code> to produce code for XPO, EF Core or LiteDB, or a Mermaid ER diagram.</span></li>
           <li><strong>3. Extend</strong><span>Add behaviour in partial classes. Regenerate any time without losing your changes.</span></li>
         </ul>
-<pre style="margin-top:24px"><span class="c"># install from nuget.org</span>
-dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease
-honu-blueprint shop.blueprint.yaml -t ef -o Data/Generated</pre>
+<pre class="cmd" style="margin-top:24px"><span class="c"># install from nuget.org</span>
+<span>dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease</span>
+<span>honu-blueprint shop.blueprint.yaml -t ef -o Data/Generated</span></pre>
       </div>
 <pre><span class="c"># shop.blueprint.yaml</span>
 <span class="k">model</span>: Shop
@@ -263,6 +287,44 @@ honu-blueprint shop.blueprint.yaml -t ef -o Data/Generated</pre>
 
 <span class="k">relations</span>:
   - <span class="v">Customer.Orders  1--*  Order.Customer</span></pre>
+    </div>
+  </section>
+
+  <section id="odata">
+    <div class="wrap split">
+      <div>
+        <h2>An OData service without a controller per entity</h2>
+        <p class="lead">Honu.OData reads the model you already have and serves every entity type through one generic controller. <a href="https://github.com/honu-dotnet/Honu.OData">Source on GitHub</a>, NuGet packages coming soon.</p>
+        <ul class="flow">
+          <li><strong>1. Register</strong><span>Add an XPO or EF Core service with its route prefix. The EDM model is built from the <code>XPDictionary</code> or the EF Core <code>IModel</code>.</span></li>
+          <li><strong>2. Generic controllers</strong><span>Every published entity type gets a closed generic controller, <code>XpoODataController&lt;T&gt;</code> or <code>EntityFrameworkODataController&lt;T&gt;</code>. Generated models work as they are; type names need not be known in advance.</span></li>
+          <li><strong>3. Override where needed</strong><span>Write a controller for one type, or give a whole service its own generic base with <code>GenericControllerType</code>. The rest stays generic.</span></li>
+        </ul>
+      </div>
+<pre><span class="c">// Program.cs</span>
+builder.Services.AddControllers()
+  .AddHonuOData(odata =&gt; odata
+    .<span class="k">AddXpoService</span>(<span class="v">"sales"</span>, s =&gt;
+    {
+        s.RoutePrefix = <span class="v">"odata/sales"</span>;
+        s.ConnectionString = salesConnection;
+        s.AddEntityTypesFromNamespaceOf&lt;Customer&gt;();
+    })
+    .<span class="k">AddEntityFrameworkService</span>&lt;CrmDbContext&gt;(<span class="v">"crm"</span>,
+        db =&gt; db.UseSqlite(connection),
+        s =&gt; s.RoutePrefix = <span class="v">"odata/crm"</span>));
+
+app.MapControllers();
+
+<span class="c">// every entity set is now served:</span>
+<span class="c">// GET    odata/sales/Customers?$expand=Orders</span>
+<span class="c">// POST   odata/crm/Companies</span>
+<span class="c">// PATCH  odata/crm/Companies(1)</span>
+<span class="c">// DELETE odata/sales/Orders(42)</span>
+
+<span class="c">// custom logic for one type only</span>
+<span class="k">public class</span> CompanyController
+    : EntityFrameworkODataController&lt;Company&gt; { }</pre>
     </div>
   </section>
 
