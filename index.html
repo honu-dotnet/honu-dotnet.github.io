@@ -63,6 +63,8 @@
   .shell { width: 100%; max-width: 380px; justify-self: center; }
   .shell .s { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
   .shell .s.live { fill: var(--sea-soft); stroke: var(--sea); }
+  .shell a .s { transition: fill .15s; }
+  .shell a:hover .s.live, .shell a:focus-visible .s.live { fill: var(--surface); }
   .shell .s.next { fill: var(--sand-soft); stroke: var(--sand); stroke-dasharray: 6 5; }
   .shell text { font: 600 13px var(--sans); fill: var(--ink); text-anchor: middle; }
   .shell text.sub { font-weight: 400; font-size: 11px; fill: var(--muted); }
@@ -148,21 +150,24 @@
       <h1>A family of .NET libraries, <em>built to last.</em></h1>
       <p>Independent libraries with a focus on .NET MAUI. Each one grows on its own, ships its own versions and can be used alone.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/honu-dotnet/Honu.EntityBlueprint">Honu.EntityBlueprint</a>
-        <a class="btn" href="https://www.nuget.org/packages/Honu.EntityBlueprint.Tool/">Get it on NuGet</a>
-        <a class="btn" href="https://github.com/honu-dotnet">All repositories</a>
+        <a class="btn primary" href="#libraries">Browse the libraries</a>
+        <a class="btn" href="https://www.nuget.org/packages?q=Honu.">Packages on NuGet</a>
       </div>
     </div>
 
     <svg class="shell" viewBox="0 0 360 460" role="img" aria-label="Four libraries shown as plates of a turtle shell">
       <!-- top plate: EntityBlueprint (live) -->
-      <polygon class="s live" points="180,20 250,60 250,140 180,180 110,140 110,60"/>
-      <text x="180" y="96">EntityBlueprint</text>
-      <text class="sub" x="180" y="116">preview on NuGet</text>
+      <a href="#blueprint" aria-label="Honu.EntityBlueprint">
+        <polygon class="s live" points="180,20 250,60 250,140 180,180 110,140 110,60"/>
+        <text x="180" y="96">EntityBlueprint</text>
+        <text class="sub" x="180" y="116">preview on NuGet</text>
+      </a>
       <!-- middle left: OData (live) -->
-      <polygon class="s live" points="105,150 175,190 175,270 105,310 35,270 35,190"/>
-      <text x="105" y="226">OData</text>
-      <text class="sub" x="105" y="246">preview on NuGet</text>
+      <a href="#odata" aria-label="Honu.OData">
+        <polygon class="s live" points="105,150 175,190 175,270 105,310 35,270 35,190"/>
+        <text x="105" y="226">OData</text>
+        <text class="sub" x="105" y="246">preview on NuGet</text>
+      </a>
       <!-- middle right: Maui -->
       <polygon class="s next" points="255,150 325,190 325,270 255,310 185,270 185,190"/>
       <text x="255" y="226">Maui</text>
