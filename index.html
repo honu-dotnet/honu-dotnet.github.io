@@ -159,10 +159,10 @@
       <polygon class="s live" points="180,20 250,60 250,140 180,180 110,140 110,60"/>
       <text x="180" y="96">EntityBlueprint</text>
       <text class="sub" x="180" y="116">preview on NuGet</text>
-      <!-- middle left: OData -->
-      <polygon class="s next" points="105,150 175,190 175,270 105,310 35,270 35,190"/>
+      <!-- middle left: OData (live) -->
+      <polygon class="s live" points="105,150 175,190 175,270 105,310 35,270 35,190"/>
       <text x="105" y="226">OData</text>
-      <text class="sub" x="105" y="246">source on GitHub</text>
+      <text class="sub" x="105" y="246">preview on NuGet</text>
       <!-- middle right: Maui -->
       <polygon class="s next" points="255,150 325,190 325,270 255,310 185,270 185,190"/>
       <text x="255" y="226">Maui</text>
@@ -183,13 +183,14 @@
         <article class="card">
           <div class="step">01</div>
           <h3>Honu.EntityBlueprint</h3>
-          <p>Describe your domain model once in a blueprint, a compact YAML file, and generate the persistence layer from it.</p>
+          <p>Describe your domain model once in a blueprint, a compact YAML file, and generate the persistence layer and DTOs from it.</p>
           <ul>
-            <li>Entities, enums, relations and mixins</li>
-            <li>Generates XPO, EF Core, LiteDB and Mermaid ER diagrams</li>
+            <li>Entities, enums, relations, mixins and inheritance</li>
+            <li>Generates XPO, EF Core, LiteDB, DTOs and Mermaid ER diagrams</li>
             <li>Generated code in <code>*.g.cs</code>, yours in partial classes</li>
             <li>Rules in plain Scriban templates</li>
             <li>Command line tool <code>honu-blueprint</code></li>
+            <li>Built-in instructions for AI coding agents</li>
           </ul>
           <div class="foot">
             <span class="badge live">Preview on NuGet</span>
@@ -197,7 +198,7 @@
           </div>
         </article>
 
-        <article class="card upcoming">
+        <article class="card">
           <div class="step">02</div>
           <h3>Honu.OData</h3>
           <p>OData v4 services for XPO and EF Core models, without writing a controller per entity.</p>
@@ -209,7 +210,7 @@
             <li>Contract checks between client types and the service model</li>
           </ul>
           <div class="foot">
-            <span class="badge next">NuGet soon</span>
+            <span class="badge live">Preview on NuGet</span>
             <a class="repo" href="https://github.com/honu-dotnet/Honu.OData">Repository →</a>
           </div>
         </article>
@@ -253,9 +254,10 @@
         <h2>Describe once, generate the rough work</h2>
         <p class="lead">EntityBlueprint takes care of the repetitive part. You keep ownership of the rest.</p>
         <ul class="flow">
-          <li><strong>1. Describe</strong><span>Write entities, relations and shared mixins in one blueprint, independent of any persistence framework.</span></li>
-          <li><strong>2. Generate</strong><span>Run <code>honu-blueprint</code> to produce code for XPO, EF Core or LiteDB, or a Mermaid ER diagram.</span></li>
+          <li><strong>1. Describe</strong><span>Write entities, relations, shared mixins and inheritance in one blueprint, independent of any persistence framework.</span></li>
+          <li><strong>2. Generate</strong><span>Run <code>honu-blueprint</code> to produce code for XPO, EF Core or LiteDB, DTOs with <code>INotifyPropertyChanged</code>, or a Mermaid ER diagram.</span></li>
           <li><strong>3. Extend</strong><span>Add behaviour in partial classes. Regenerate any time without losing your changes.</span></li>
+          <li><strong>AI-ready</strong><span><code>honu-blueprint --agent-help</code> tells a coding agent how to edit the blueprint and regenerate; <code>--init-agents</code> points <code>AGENTS.md</code> to it.</span></li>
         </ul>
 <pre class="cmd" style="margin-top:24px"><span class="c"># install from nuget.org</span>
 <span>dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease</span>
@@ -294,12 +296,15 @@
     <div class="wrap split">
       <div>
         <h2>An OData service without a controller per entity</h2>
-        <p class="lead">Honu.OData reads the model you already have and serves every entity type through one generic controller. <a href="https://github.com/honu-dotnet/Honu.OData">Source on GitHub</a>, NuGet packages coming soon.</p>
+        <p class="lead">Honu.OData reads the model you already have and serves every entity type through one generic controller. Preview packages are on <a href="https://www.nuget.org/packages/Honu.OData.Core/">NuGet</a>, source and docs on <a href="https://github.com/honu-dotnet/Honu.OData">GitHub</a>.</p>
         <ul class="flow">
           <li><strong>1. Register</strong><span>Add an XPO or EF Core service with its route prefix. The EDM model is built from the <code>XPDictionary</code> or the EF Core <code>IModel</code>.</span></li>
           <li><strong>2. Generic controllers</strong><span>Every published entity type gets a closed generic controller, <code>XpoODataController&lt;T&gt;</code> or <code>EntityFrameworkODataController&lt;T&gt;</code>. Generated models work as they are; type names need not be known in advance.</span></li>
           <li><strong>3. Override where needed</strong><span>Write a controller for one type, or give a whole service its own generic base with <code>GenericControllerType</code>. The rest stays generic.</span></li>
         </ul>
+<pre class="cmd" style="margin-top:24px"><span class="c"># install from nuget.org (XPO, EF Core or both)</span>
+<span>dotnet add package Honu.OData.Xpo --prerelease</span>
+<span>dotnet add package Honu.OData.EntityFrameworkCore --prerelease</span></pre>
       </div>
 <pre><span class="c">// Program.cs</span>
 builder.Services.AddControllers()
