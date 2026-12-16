@@ -73,6 +73,12 @@
   section { padding: 56px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
   .lead { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font: 600 14px var(--mono); color: var(--sea); }
+  .eyebrow .step { color: var(--muted); }
+  .eyebrow .badge { font-family: var(--sans); }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; font-size: 15px; font-weight: 600; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
 
   /* Library cards */
   .libs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -87,6 +93,8 @@
   .badge.live { background: var(--sea-soft); color: var(--sea); }
   .badge.next { background: var(--sand-soft); color: var(--sand); }
   .card a.repo { font-size: 14px; font-weight: 600; text-decoration: none; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a:hover { color: var(--sea); }
   .card.upcoming { border-style: dashed; }
 
   /* Code */
@@ -187,7 +195,7 @@
       <div class="libs">
         <article class="card">
           <div class="step">01</div>
-          <h3>Honu.EntityBlueprint</h3>
+          <h3><a href="#blueprint">Honu.EntityBlueprint</a></h3>
           <p>Describe your domain model once in a blueprint, a compact YAML file, and generate the persistence layer and DTOs from it.</p>
           <ul>
             <li>Entities, enums, relations, mixins and inheritance</li>
@@ -205,7 +213,7 @@
 
         <article class="card">
           <div class="step">02</div>
-          <h3>Honu.OData</h3>
+          <h3><a href="#odata">Honu.OData</a></h3>
           <p>OData v4 services for XPO and EF Core models, without writing a controller per entity.</p>
           <ul>
             <li>Generic controllers, added for every published entity type</li>
@@ -256,6 +264,7 @@
   <section id="blueprint">
     <div class="wrap split">
       <div>
+        <div class="eyebrow"><span class="step">01</span>Honu.EntityBlueprint<span class="badge live">Preview on NuGet</span></div>
         <h2>Describe once, generate the rough work</h2>
         <p class="lead">EntityBlueprint takes care of the repetitive part. You keep ownership of the rest.</p>
         <ul class="flow">
@@ -267,6 +276,10 @@
 <pre class="cmd" style="margin-top:24px"><span class="c"># install from nuget.org</span>
 <span>dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease</span>
 <span>honu-blueprint shop.blueprint.yaml -t ef -o Data/Generated</span></pre>
+        <div class="links">
+          <a href="https://github.com/honu-dotnet/Honu.EntityBlueprint">Repository and docs →</a>
+          <a href="https://www.nuget.org/packages?q=Honu.EntityBlueprint">Packages on NuGet →</a>
+        </div>
       </div>
 <pre><span class="c"># shop.blueprint.yaml</span>
 <span class="k">model</span>: Shop
@@ -300,8 +313,9 @@
   <section id="odata">
     <div class="wrap split">
       <div>
+        <div class="eyebrow"><span class="step">02</span>Honu.OData<span class="badge live">Preview on NuGet</span></div>
         <h2>An OData service without a controller per entity</h2>
-        <p class="lead">Honu.OData reads the model you already have and serves every entity type through one generic controller. Preview packages are on <a href="https://www.nuget.org/packages/Honu.OData.Core/">NuGet</a>, source and docs on <a href="https://github.com/honu-dotnet/Honu.OData">GitHub</a>.</p>
+        <p class="lead">Honu.OData reads the model you already have and serves every entity type through one generic controller.</p>
         <ul class="flow">
           <li><strong>1. Register</strong><span>Add an XPO or EF Core service with its route prefix. The EDM model is built from the <code>XPDictionary</code> or the EF Core <code>IModel</code>.</span></li>
           <li><strong>2. Generic controllers</strong><span>Every published entity type gets a closed generic controller, <code>XpoODataController&lt;T&gt;</code> or <code>EntityFrameworkODataController&lt;T&gt;</code>. Generated models work as they are; type names need not be known in advance.</span></li>
@@ -310,6 +324,10 @@
 <pre class="cmd" style="margin-top:24px"><span class="c"># install from nuget.org (XPO, EF Core or both)</span>
 <span>dotnet add package Honu.OData.Xpo --prerelease</span>
 <span>dotnet add package Honu.OData.EntityFrameworkCore --prerelease</span></pre>
+        <div class="links">
+          <a href="https://github.com/honu-dotnet/Honu.OData">Repository and docs →</a>
+          <a href="https://www.nuget.org/packages?q=Honu.OData">Packages on NuGet →</a>
+        </div>
       </div>
 <pre><span class="c">// Program.cs</span>
 builder.Services.AddControllers()
