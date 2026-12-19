@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honu · A family of .NET libraries</title>
-<meta name="description" content="Honu is a family of independent .NET libraries with a focus on .NET MAUI: model generation, generic OData services for XPO and EF Core, and MAUI app workflow.">
+<meta name="description" content="Honu is a family of independent .NET libraries with a focus on .NET MAUI: model generation, generic OData services for XPO and EF Core, and list, detail and edit flows for MAUI apps.">
 <style>
   :root {
     --bg: #f6f4ee;
@@ -146,6 +146,7 @@
       <a href="#libraries">Libraries</a>
       <a href="#blueprint">EntityBlueprint</a>
       <a href="#odata">OData</a>
+      <a href="#maui">Maui</a>
       <a href="#principles">Principles</a>
       <a href="https://github.com/honu-dotnet">GitHub</a>
     </nav>
@@ -176,14 +177,16 @@
         <text x="105" y="226">OData</text>
         <text class="sub" x="105" y="246">preview on NuGet</text>
       </a>
-      <!-- middle right: Maui -->
-      <polygon class="s next" points="255,150 325,190 325,270 255,310 185,270 185,190"/>
-      <text x="255" y="226">Maui</text>
-      <text class="sub" x="255" y="246">next</text>
+      <!-- middle right: Maui (public repository, packages not released yet) -->
+      <a href="#maui" aria-label="Honu.Maui">
+        <polygon class="s next" points="255,150 325,190 325,270 255,310 185,270 185,190"/>
+        <text x="255" y="226">Maui</text>
+        <text class="sub" x="255" y="246">source on GitHub</text>
+      </a>
       <!-- bottom: LocaleNames -->
       <polygon class="s next" points="180,280 250,320 250,400 180,440 110,400 110,320"/>
       <text x="180" y="356">LocaleNames</text>
-      <text class="sub" x="180" y="376">then</text>
+      <text class="sub" x="180" y="376">coming soon</text>
     </svg>
   </div>
 
@@ -228,18 +231,20 @@
           </div>
         </article>
 
-        <article class="card upcoming">
+        <article class="card">
           <div class="step">03</div>
-          <h3>Honu.Maui</h3>
-          <p>Enterprise workflow for .NET MAUI apps.</p>
+          <h3><a href="#maui">Honu.Maui</a></h3>
+          <p>Lists, details and edit forms for .NET MAUI business apps, without writing them again for every entity.</p>
           <ul>
-            <li>List, Detail and Edit flows per entity (EntityFlow)</li>
-            <li>Wizard, navigation and dynamic toolbar</li>
-            <li>Controls, infinite scrolling, platform tools</li>
-            <li>Data adapters for XPO, EF Core, LiteDB and OData</li>
+            <li>List, detail and edit flows per entity (EntityFlow)</li>
+            <li>Search, sorting, filters and paging</li>
+            <li>Data from EF Core, DevExpress XPO or OData, with an offline cache for OData</li>
+            <li>Navigation with results and back guards, for <code>NavigationPage</code> and Shell</li>
+            <li>Toolbar, wizard, and dialogs that return a value</li>
           </ul>
           <div class="foot">
-            <span class="badge next">Coming soon</span>
+            <span class="badge next">First release in preparation</span>
+            <a class="repo" href="https://github.com/honu-dotnet/Honu.Maui">Repository →</a>
           </div>
         </article>
 
@@ -353,6 +358,66 @@ app.MapControllers();
 <span class="c">// custom logic for one type only</span>
 <span class="k">public class</span> CompanyController
     : EntityFrameworkODataController&lt;Company&gt; { }</pre>
+    </div>
+  </section>
+
+  <section id="maui">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow"><span class="step">03</span>Honu.Maui<span class="badge next">First release in preparation</span></div>
+        <h2>Lists, details and edit forms, not rewritten for every entity</h2>
+        <p class="lead">You describe the entity and its pages. Honu.Maui adds search, sorting, filters, paging, navigation, saving and the question about unsaved changes.</p>
+        <ul class="flow">
+          <li><strong>1. Connect the data</strong><span>Register a store for the entity: EF Core, DevExpress XPO or an OData service with an offline cache.</span></li>
+          <li><strong>2. Name the pages</strong><span>A provider says which list, detail and edit pages belong to the entity. Pages and view models are built with dependency injection.</span></li>
+          <li><strong>3. Open the list</strong><span>Call <code>OpenListAsync&lt;Product&gt;()</code> from any page. It works with <code>NavigationPage</code> and Shell.</span></li>
+          <li><strong>Or take only a part</strong><span>Navigation with results and back guards, the toolbar and the wizard are in <code>Honu.Maui.Core</code> and work without entities.</span></li>
+        </ul>
+<pre class="cmd" style="margin-top:24px"><span class="c"># packages are not on nuget.org yet; try the sample from source</span>
+<span>git clone https://github.com/honu-dotnet/Honu.Maui.git</span>
+<span>cd Honu.Maui</span>
+<span>dotnet build samples/Honu.Maui.Sample -f net10.0-android -t:Run</span></pre>
+        <div class="links">
+          <a href="https://github.com/honu-dotnet/Honu.Maui">Repository →</a>
+          <a href="https://github.com/honu-dotnet/Honu.Maui/wiki">Wiki →</a>
+        </div>
+      </div>
+<pre><span class="c">// MauiProgram.cs</span>
+builder
+    .<span class="k">UseHonuNavigation</span>()
+    .<span class="k">UseHonuEntityFlow</span>(options =&gt;
+        options.AddProvider&lt;ProductProvider&gt;());
+
+builder.Services
+    .<span class="k">AddEfEntityStore</span>&lt;AppDbContext, Product&gt;(o =&gt; o
+        .AddSort(<span class="v">"name"</span>, <span class="v">"Name"</span>,
+            q =&gt; q.OrderBy(p =&gt; p.Name))
+        .UseSearch((q, text) =&gt;
+            q.Where(p =&gt; p.Name.Contains(text))));
+
+<span class="c">// the pages of one entity</span>
+<span class="k">public sealed class</span> ProductProvider(
+    IServiceProvider services)
+    : EntityWorkflowProvider&lt;Product&gt;(services)
+{
+    <span class="k">public override</span> Page CreateListPage(
+        ListRequest request)
+        =&gt; CreatePage&lt;ProductListPage,
+            ProductListViewModel&gt;(request);
+
+    <span class="k">public override</span> Page CreateDetailPage(
+        Product entity)
+        =&gt; CreatePage&lt;ProductDetailPage,
+            ProductDetailViewModel&gt;(entity);
+
+    <span class="k">public override</span> Page CreateEditPage(
+        EditContext&lt;Product&gt; context)
+        =&gt; CreatePage&lt;ProductEditPage,
+            ProductEditViewModel&gt;(context);
+}
+
+<span class="c">// from any page</span>
+<span class="k">await</span> navigator.OpenListAsync&lt;Product&gt;();</pre>
     </div>
   </section>
 
