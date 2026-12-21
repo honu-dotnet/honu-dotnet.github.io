@@ -106,6 +106,9 @@
   .card h3 a { color: inherit; text-decoration: none; }
   .card h3 a:hover { color: var(--sea); }
   .card.wide { grid-column: 1 / -1; }
+  .media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 20px; }
+  .media ul { margin-bottom: 0; }
+  .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; }
 
   /* Compatibility */
   .compat { border-collapse: collapse; margin: 0 0 24px; }
@@ -137,7 +140,7 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 860px) {
-    .hero, .split { grid-template-columns: minmax(0, 1fr); }
+    .hero, .split, .media { grid-template-columns: minmax(0, 1fr); }
     .libs { grid-template-columns: 1fr; }
     .principles { grid-template-columns: 1fr 1fr; }
     nav { display: none; }
@@ -274,14 +277,19 @@
         <article class="card wide" id="starter">
           <div class="step">04</div>
           <h3><a href="https://github.com/honu-dotnet/Honu.Starter">Honu.Starter</a></h3>
-          <p>A starting point for an app on Honu: use it as a template, replace the model, regenerate everything.</p>
-          <ul>
-            <li>One model in <code>model.blueprint.yaml</code> for the service and the mobile app</li>
-            <li>An OData service on EF Core, built with Honu.EntityBlueprint and Honu.OData</li>
-            <li>A .NET MAUI app on Honu.Maui with list, detail and edit screens per entity</li>
-            <li>Scripts to rename, regenerate and verify your copy</li>
-            <li>Also the integration test of the Honu packages</li>
-          </ul>
+          <div class="media">
+            <div>
+              <p>A starting point for an app on Honu: use it as a template, replace the model, regenerate everything.</p>
+              <ul>
+                <li>One model in <code>model.blueprint.yaml</code> for the service and the mobile app</li>
+                <li>An OData service on EF Core, built with Honu.EntityBlueprint and Honu.OData</li>
+                <li>A .NET MAUI app on Honu.Maui with list, detail and edit screens per entity</li>
+                <li>Scripts to rename, regenerate and verify your copy</li>
+                <li>Also the integration test of the Honu packages</li>
+              </ul>
+            </div>
+            <iframe class="video" src="https://www.youtube-nocookie.com/embed/Mr6CCi1PClY" title="Honu Starter video on YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
           <div class="foot">
             <span class="badge live">Source on GitHub</span>
             <a class="repo" href="https://github.com/honu-dotnet/Honu.Starter">Repository →</a>
