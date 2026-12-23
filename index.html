@@ -108,7 +108,12 @@
   .card.wide { grid-column: 1 / -1; }
   .media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 20px; }
   .media ul { margin-bottom: 0; }
-  .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; }
+  .player { position: relative; }
+  .video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; padding: 0; border: 0; border-radius: 50%; background: var(--sea); color: var(--bg); cursor: pointer; box-shadow: 0 2px 16px rgba(0, 0, 0, .35); }
+  .play[hidden] { display: none; }
+  .play svg { display: block; width: 36px; height: 36px; margin: auto; fill: currentColor; }
+  .media .links { margin-top: 12px; }
 
   /* Compatibility */
   .compat { border-collapse: collapse; margin: 0 0 24px; }
@@ -288,7 +293,13 @@
                 <li>Also the integration test of the Honu packages</li>
               </ul>
             </div>
-            <iframe class="video" src="https://www.youtube-nocookie.com/embed/Mr6CCi1PClY" title="Honu Starter video on YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div>
+              <div class="player">
+                <video class="video" src="/honu-starter.mp4" poster="/honu-starter.jpg" width="1920" height="1080" preload="none" controls playsinline aria-label="Honu.Starter: from a description to a running app, video without sound"></video>
+                <button class="play" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+              </div>
+              <div class="links"><a href="https://www.youtube.com/watch?v=Mr6CCi1PClY">Watch on YouTube →</a></div>
+            </div>
           </div>
           <div class="foot">
             <span class="badge live">Source on GitHub</span>
@@ -501,6 +512,29 @@ builder.Services
     <span>MIT licensed. Honu.OData.Xpo and Honu.Maui.EntityFlow.Xpo require DevExpress XPO under the DevExpress EULA.</span>
   </div>
 </footer>
+
+<script>
+  // Nothing covers the video while it plays. A click (or Space) pauses it and shows the browser's controls.
+  // Without JavaScript the browser's own controls stay on.
+  (() => {
+    const video = document.querySelector('.player video');
+    const button = document.querySelector('.player .play');
+    const reset = () => { video.controls = false; button.hidden = false; };
+    reset();
+    button.addEventListener('click', () => { video.focus(); video.play().catch(() => {}); });
+    video.tabIndex = 0;
+    video.addEventListener('play', () => { video.controls = false; button.hidden = true; });
+    video.addEventListener('pause', () => { if (!video.ended) video.controls = true; });
+    video.addEventListener('ended', () => { video.load(); reset(); });
+    const toggle = event => {
+      if (video.controls) return;
+      event.preventDefault();
+      if (video.paused) video.play().catch(() => {}); else video.pause();
+    };
+    video.addEventListener('click', toggle);
+    video.addEventListener('keydown', event => { if (event.key === ' ' || event.key === 'Enter') toggle(event); });
+  })();
+</script>
 
 </body>
 </html>
